@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAPD MDT 7-L-20</title>
+<style>
+body{background:#0b0f19;color:#e2e8f0;font-family:sans-serif;padding:12px;max-width:850px;margin:auto}
+.hd{display:flex;justify-content:space-between;align-items:center;background:#131b2e;border-left:4px solid #3b82f6;padding:12px;border-radius:6px;margin-bottom:12px}
+.bd{background:#1d4ed8;padding:4px 8px;border-radius:4px;font-weight:700;font-size:13px}
+.tabs,.flts{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+button{background:#131b2e;color:#94a3b8;border:1px solid #263354;padding:8px 12px;border-radius:6px;font-weight:600;cursor:pointer}
+button.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+input{width:100%;box-sizing:border-box;padding:11px;border-radius:6px;border:1px solid #263354;background:#131b2e;color:#fff;font-size:15px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:#131b2e;border:1px solid #263354;border-radius:6px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:6px;font-weight:700;margin-bottom:6px;font-size:14px}
+.tag{font-size:11px;padding:2px 6px;border-radius:4px}
+.a{background:#450a0a;color:#fca5a5;border:1px solid #ef4444}
+.d{background:#451a03;color:#fcd34d;border:1px solid #f59e0b}
+.t{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}
+p{font-size:13px;color:#94a3b8;margin:0 0 8px}
+.rp{background:#080b12;padding:7px;border-radius:4px;font-size:12px;color:#cbd5e1;font-family:monospace;margin-bottom:6px}
+.sec{display:none}.sec.on{display:block}
+#msg{position:fixed;bottom:14px;right:14px;background:#10b981;color:#052e16;padding:8px 14px;border-radius:6px;font-weight:700;display:none}
+</style>
+</head>
+<body>
+<div class="hd"><div><b>LAPD MDT // 7-L-20</b><br><small style="color:#94a3b8">Sgt. Tim Bradford</small></div><span class="bd">7-L-20</span></div>
+<div class="tabs">
+<button class="tab on" onclick="st('c',this)">Codes</button>
+<button class="tab" onclick="st('r',this)">Funk</button>
+<button class="tab" onclick="st('g',this)">Ablauf</button>
+</div>
+<div id="c" class="sec on">
+<input id="q" oninput="go()" placeholder="Suchen (Panik, falsche Spur, Waffe, 148, Flucht)...">
+<div class="flts">
+<button class="flt on" onclick="sf('all',this)">Alle</button>
+<button class="flt" onclick="sf('a',this)">Arrest</button>
+<button class="flt" onclick="sf('d',this)">Detain</button>
+<button class="flt" onclick="sf('t',this)">Ticket</button>
+</div>
+<div class="grid" id="list"></div>
+</div>
+<div id="r" class="sec"><div class="grid" id="rlist"></div></div>
+<div id="g" class="sec">
+<div class="card" style="margin-bottom:8px"><b style="color:#3b82f6">1. Traffic Stop</b><p>1. Funk: "7-L-20, traffic stop at [Ort]."<br>2. Links versetzt dahinter parken.<br>3. Grund nennen, Papiere prüfen, Ticket.<br>4. Ende: "7-L-20, Code 4."</p></div>
+<div class="card"><b style="color:#3b82f6">2. Felony Stop & Arrest</b><p>1. Funk: "7-L-20 requesting Code 3 backup, felony stop."<br>2. Hinter Autotür Deckung, Hände hoch, rückwärts gehen, hinknien.<br>3. Code nennen, fesseln, durchsuchen, Miranda Rights.</p></div>
+</div>
+<div id="msg">Kopiert!</div>
+<script>
+const L=[
+["Panik-Call (Exigent)","d","Detain","Zutritt zum Haus ohne Erlaubnis erlaubt (Gefahr im Verzug). Blockiert er: PC 148.","panik haus tuer","7-L-20, panic alarm. Entering residence under exigent circumstances."],
+["PC 148(a) Obstructing","a","Arrest","Widerstand, Weglaufen bei Kontrolle oder Behinderung.","widerstand flucht","Step aside or you will be arrested under PC 148 for obstruction."],
+["VC 21650 Wrong Side","t","Ticket","Fahren auf falscher Strassenseite ohne direkte Gefahr.","falsche spur gegenverkehr","7-L-20, traffic stop for VC 21650, wrong side of road."],
+["VC 21651(b) Wrong Highway","a","Arrest","Geisterfahrer auf Autobahn/Schnellstrasse.","falsche spur highway autobahn","7-L-20, Code 3 backup, wrong-way driver on highway, VC 21651(b)."],
+["VC 23103 Reckless Driving","a","Arrest","Ruecksichtsloses Fahren, Driften oder Raserei.","raser drift unfall","7-L-20, stopping a reckless driver, VC 23103."],
+["VC 2800.2 Felony Evading","a","Arrest","Verfolgungsjagd: Ignoriert Blaulicht & Sirene.","verfolgungsjagd flucht sirene","7-L-20, in pursuit, VC 2800.2 felony evading. Requesting backup."],
+["VC 10851 GTA","a","Arrest","Autodiebstahl / gestohlenes Fahrzeug (Code 37).","autodiebstahl gestohlen","7-L-20, Code 37 stolen vehicle. Requesting felony stop backup."],
+["PC 417 Brandishing","a","Arrest","Herumfuchteln oder Drohen mit Waffe/Messer.","waffe messer pistole","LAPD! Drop the weapon! 7-L-20, man with a gun, Code 3!"],
+["PC 25400 Concealed Gun","a","Arrest","Illegales verdecktes Tragen einer Schusswaffe.","illegale waffe verdeckt","7-L-20, one in custody for PC 25400, concealed firearm. Code 4."],
+["PC 245(a)(1) ADW","a","Arrest","Angriff mit Waffe, Messer oder Auto-Rammen.","angriff schiessen rammen","7-L-20, shots fired / ADW! Requesting backup and RA!"],
+["PC 211 / 215 Robbery","a","Arrest","Raubueberfall (PC 211) oder Autoraub (PC 215).","raub bank laden carjacking","7-L-20, responding Code 3 to a PC 211 robbery in progress."],
+["PC 187 Murder","a","Arrest","Vorsaetzliche Toetung eines Spielers.","mord toetung leiche","7-L-20, PC 187 homicide scene. Requesting detectives."],
+["PC 459 / 602 Burglary","a","Arrest","Einbruch (PC 459) oder Hausfriedensbruch (PC 602).","einbruch hausfriedensbruch","7-L-20, on scene of a PC 459 burglary / PC 602 trespass."],
+["PC 415 Disturbing Peace","t","Ticket","Schlaegerei, Ruhestoerung oder Beleidigungen.","schlaegerei laerm streit","Break it up! Detained for PC 415, disturbing the peace."],
+["HS 11350 Narcotics","a","Arrest","Besitz illegaler Drogen.","drogen besitz cannabis","7-L-20, one in custody for HS 11350, narcotics possession."]
+];
+const R=[["Code 2","Dringend ohne Sirene"],["Code 3","Notfall mit Blaulicht & Sirene"],["Code 4","Alles unter Kontrolle"],["Code 5","Observation / Bereich meiden"],["Code 6","Ausgestiegen zur Kontrolle"],["Code 30 / 37","Einbruchalarm / Gestohlenes Auto"]];
+let F="all";
+function go(){
+const q=document.getElementById("q").value.toLowerCase(),b=document.getElementById("list");b.innerHTML="";
+L.forEach(x=>{
+if((F==="all"||x[1]===F)&&(x[0]+" "+x[3]+" "+x[4]).toLowerCase().includes(q)){
+const c=document.createElement("div");c.className="card";
+const t=document.createElement("div");t.className="top";
+const s1=document.createElement("span");s1.textContent=x[0];
+const s2=document.createElement("span");s2.className="tag "+x[1];s2.textContent=x[2];
+t.append(s1,s2);const p=document.createElement("p");p.textContent=x[3];
+const rp=document.createElement("div");rp.className="rp";rp.textContent=x[5];
+const btn=document.createElement("button");btn.textContent="Kopieren";btn.style.width="100%";
+btn.onclick=()=>{const el=document.createElement("textarea");el.value=x[5];document.body.appendChild(el);el.select();document.execCommand("copy");document.body.removeChild(el);const m=document.getElementById("msg");m.style.display="block";setTimeout(()=>m.style.display="none",1400);};
+c.append(t,p,rp,btn);b.appendChild(c);
+}});
+}
+function sf(f,b){F=f;document.querySelectorAll(".flt").forEach(e=>e.classList.remove("on"));b.classList.add("on");go();}
+function st(id,b){document.querySelectorAll(".sec").forEach(e=>e.classList.remove("on"));document.querySelectorAll(".tab").forEach(e=>e.classList.remove("on"));document.getElementById(id).classList.add("on");b.classList.add("on");}
+R.forEach(r=>{const c=document.createElement("div");c.className="card";const b=document.createElement("b");b.style.color="#3b82f6";b.textContent=r[0];const p=document.createElement("p");p.style.margin="4px 0 0";p.textContent=r[1];c.append(b,p);document.getElementById("rlist").appendChild(c);});
+go();
+</script>
+</body>
+</html>
