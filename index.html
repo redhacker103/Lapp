@@ -51,32 +51,27 @@ p{font-size:13px;color:#94a3b8;margin:0 0 8px}
 const L=[
 ["Panik-Call (Exigent)","d","Detain","Zutritt zum Haus ohne Erlaubnis erlaubt (Gefahr im Verzug). Blockiert er: PC 148.","panik haus tuer","7-L-20, panic alarm. Entering residence under exigent circumstances."],
 ["PC 148(a) Obstructing","a","Arrest","Widerstand, Weglaufen bei Kontrolle oder Behinderung.","widerstand flucht","Step aside or you will be arrested under PC 148 for obstruction."],
+["PC 69 Resisting w/ Violence","a","Arrest","Gewaltsamer Widerstand gegen Polizisten (Schlagen, Treten).","schlagen gewalt widerstand","7-L-20, suspect fought with officers, arrested for felony PC 69."],
 ["VC 21650 Wrong Side","t","Ticket","Fahren auf falscher Strassenseite ohne direkte Gefahr.","falsche spur gegenverkehr","7-L-20, traffic stop for VC 21650, wrong side of road."],
 ["VC 21651(b) Wrong Highway","a","Arrest","Geisterfahrer auf Autobahn/Schnellstrasse.","falsche spur highway autobahn","7-L-20, Code 3 backup, wrong-way driver on highway, VC 21651(b)."],
 ["VC 23103 Reckless Driving","a","Arrest","Ruecksichtsloses Fahren, Driften oder Raserei.","raser drift unfall","7-L-20, stopping a reckless driver, VC 23103."],
 ["VC 2800.2 Felony Evading","a","Arrest","Verfolgungsjagd: Ignoriert Blaulicht & Sirene.","verfolgungsjagd flucht sirene","7-L-20, in pursuit, VC 2800.2 felony evading. Requesting backup."],
+["VC 20002 Hit and Run","a","Arrest","Fahrerflucht nach Verkehrsunfall ohne Anhalten.","fahrerflucht unfall abhauen","7-L-20, investigating a VC 20002 hit and run. Broadcasting BOLO."],
+["VC 23109 Street Racing","a","Arrest","Illegales Autorennen oder Burnouts auf Strassen.","rennen autorennen burnout","7-L-20, shutting down an illegal street race, VC 23109."],
+["VC 23152 DUI","a","Arrest","Fahren unter Alkohol- oder Drogeneinfluss.","betrunken alkohol drogen dui","7-L-20, one in custody for VC 23152, DUI. Vehicle impounded."],
+["VC 12500 / 22350 Traffic","t","Ticket","Fahren ohne Fuehrerschein (12500) oder Speeding (22350).","fuehrerschein speeding geschwindigkeit","7-L-20, traffic stop for VC 22350 speeding / VC 12500."],
 ["VC 10851 GTA","a","Arrest","Autodiebstahl / gestohlenes Fahrzeug (Code 37).","autodiebstahl gestohlen","7-L-20, Code 37 stolen vehicle. Requesting felony stop backup."],
 ["PC 417 Brandishing","a","Arrest","Herumfuchteln oder Drohen mit Waffe/Messer.","waffe messer pistole","LAPD! Drop the weapon! 7-L-20, man with a gun, Code 3!"],
-["PC 25400 Concealed Gun","a","Arrest","Illegales verdecktes Tragen einer Schusswaffe.","illegale waffe verdeckt","7-L-20, one in custody for PC 25400, concealed firearm. Code 4."],
+["PC 25400 / 21310 Weapons","a","Arrest","Illegales verdecktes Tragen einer Schusswaffe oder Schlagwaffe.","illegale waffe verdeckt schlagring","7-L-20, one in custody for PC 25400, illegal weapon. Code 4."],
 ["PC 245(a)(1) ADW","a","Arrest","Angriff mit Waffe, Messer oder Auto-Rammen.","angriff schiessen rammen","7-L-20, shots fired / ADW! Requesting backup and RA!"],
 ["PC 211 / 215 Robbery","a","Arrest","Raubueberfall (PC 211) oder Autoraub (PC 215).","raub bank laden carjacking","7-L-20, responding Code 3 to a PC 211 robbery in progress."],
+["PC 207 Kidnapping","a","Arrest","Entfuehrung oder Geiselnahme.","geisel geiselnahme entfuehrung","7-L-20, active PC 207 kidnapping! Requesting SWAT and perimeter!"],
 ["PC 187 Murder","a","Arrest","Vorsaetzliche Toetung eines Spielers.","mord toetung leiche","7-L-20, PC 187 homicide scene. Requesting detectives."],
 ["PC 459 / 602 Burglary","a","Arrest","Einbruch (PC 459) oder Hausfriedensbruch (PC 602).","einbruch hausfriedensbruch","7-L-20, on scene of a PC 459 burglary / PC 602 trespass."],
-["PC 415 Disturbing Peace","t","Ticket","Schlaegerei, Ruhestoerung oder Beleidigungen.","schlaegerei laerm streit","Break it up! Detained for PC 415, disturbing the peace."],
-["HS 11350 Narcotics","a","Arrest","Besitz illegaler Drogen.","drogen besitz cannabis","7-L-20, one in custody for HS 11350, narcotics possession."]
-],,["VC 20002 Hit and Run","a","Arrest","Fahrerflucht nach einem Verkehrsunfall ohne Anhalten oder Personalien.","fahrerflucht unfall abhauen rammen","7-L-20, investigating a VC 20002 hit and run. Broadcasting BOLO for the suspect vehicle."],
-["VC 23109 Street Racing","a","Arrest","Illegales Autorennen, Burnouts oder Beschleunigungsrennen auf oeffentlichen Strassen.","rennen autorennen burnout drift drag","7-L-20, shutting down an illegal street race, VC 23109. Requesting additional units."],
-["VC 23152 DUI (Alkohol/Drogen)","a","Arrest","Fahren unter Alkohol- oder Drogeneinfluss (Schlangenlinien, unsichere Fahrweise).","betrunken alkohol drogen fahren dui","7-L-20, one in custody for VC 23152, driving under the influence. Vehicle is impounded."],
-["PC 207 Kidnapping / Geiselnahme","a","Arrest","Entfuehrung oder Festhalten einer Person gegen ihren Willen.","geisel geiselnahme entfuehrung fesseln","7-L-20, active PC 207 kidnapping / hostage situation! Requesting SWAT and supervisor perimeter!"],
-["PC 422 Criminal Threats","a","Arrest","Ernsthafte Todesdrohung oder Androhung schwerer Gewalt gegen Spieler oder Beamte.","drohung todesdrohung erpressung","You are under arrest for PC 422, making criminal threats."],
-["PC 594 Vandalism","t","Ticket/Arrest","Sachbeschaedigung an Autos, Gebaeuden oder oeffentlichem Eigentum.","sachbeschaedigung zerstoeren kaputt machen graffiti","7-L-20, suspect detained for PC 594 vandalism."],
-["PC 69 Resisting w/ Violence","a","Arrest","Gewaltsamer Widerstand gegen Polizisten (Schlagen, Treten, Angreifen bei Festnahme).","schlagen beamtenangriff gewalt widerstand","7-L-20, suspect fought with officers, placed under arrest for felony PC 69."],
-["PC 148.5 False Report","t","Ticket/Arrest","Absichtlicher Falsch-Notruf (z.B. Fake-Panik-Call oder erfundener Ueberfall).","fake call notruf missbrauch luegen","Issuing a citation / arrest under PC 148.5 for filing a false police report."],
-["PC 470 Forgery / Counterfeit","a","Arrest","Falschgeld, gefaelschte Ausweise oder Betrug im RP.","falschgeld betrug ausweis faelschung","7-L-20, suspect in custody for PC 470, possession of counterfeit currency."],
-["PC 12020 / 21310 Illegal Weapon","a","Arrest","Besitz verbotener Waffen (z.B. Schlagring, abgesaegte Schrotflinte, verdecktes Messer).","schlagring verbotene waffe schrotflinte","7-L-20, recovered an illegal weapon, suspect arrested under PC 21310."],
-["VC 12500 Driving Without License","t","Ticket","Fahren ohne gueltigen Fuehrerschein (Fahrzeug wird ggf. abgeschleppt).","fuehrerschein ohne schein fahren","7-L-20, citing driver for VC 12500, driving without a valid license."],
-["VC 22350 Speeding","t","Ticket","Geschwindigkeitsueberschreitung im Stadtgebiet oder auf dem Highway.","rasen geschwindigkeit zu schnell blitzer","7-L-20, conducting a traffic stop for VC 22350, excessive speed."]
-;
+["PC 594 Vandalism","t","Ticket/Arrest","Sachbeschaedigung an Autos oder Gebaeuden.","sachbeschaedigung zerstoeren graffiti","7-L-20, suspect detained for PC 594 vandalism."],
+["PC 415 / 422 Threats","t","Ticket/Arrest","Schlaegerei/Laerm (415) oder Todesdrohung (422).","schlaegerei laerm drohung","Break it up! Detained for PC 415 / PC 422."],
+["HS 11350 / PC 470 Crime","a","Arrest","Drogenbesitz (HS 11350) oder Falschgeld/Betrug (PC 470).","drogen besitz falschgeld betrug","7-L-20, one in custody for HS 11350 / PC 470."]
+];
 const R=[["Code 2","Dringend ohne Sirene"],["Code 3","Notfall mit Blaulicht & Sirene"],["Code 4","Alles unter Kontrolle"],["Code 5","Observation / Bereich meiden"],["Code 6","Ausgestiegen zur Kontrolle"],["Code 30 / 37","Einbruchalarm / Gestohlenes Auto"]];
 let F="all";
 function go(){
